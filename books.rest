@@ -1,0 +1,76 @@
+
+### CREATE BOOK 1
+POST http://localhost:3000/books
+Content-Type: application/json
+
+{
+  "title": "Things Fall Apart",
+  "author": "Chinua Achebe",
+  "genre": "Fiction",
+  "pages": 209,
+  "isbn": "9780385474542"
+}
+
+###
+
+### CREATE BOOK 2
+POST http://localhost:3000/books
+Content-Type: application/json
+
+{
+  "title": "The River Between",
+  "author": "Ngugi wa Thiong'o",
+  "genre": "Fiction",
+  "pages": 152,
+  "isbn": "9780435905485"
+}
+
+###
+
+### GET ALL BOOKS
+GET http://localhost:3000/books
+
+###
+
+### GET ONE BOOK
+GET http://localhost:3000/books/1
+
+###
+
+### UPDATE BOOK
+PUT http://localhost:3000/books/1
+Content-Type: application/json
+
+{
+  "available": false
+}
+
+###
+
+### FILTER BY GENRE
+GET http://localhost:3000/books?genre=Fiction
+
+###
+
+### SEARCH BY TITLE
+GET http://localhost:3000/books?search=Things
+
+###
+
+### DELETE BOOK
+DELETE http://localhost:3000/books/1
+
+###
+
+### TEST DUPLICATE ISBN
+POST http://localhost:3000/books
+Content-Type: application/json
+
+{
+  "title": "Another Book",
+  "author": "Test Author",
+  "pages": 100,
+  "isbn": "9780385474542"
+}
+### TEST INVALID BOOK ID
+GET http://localhost:3000/books/abc
